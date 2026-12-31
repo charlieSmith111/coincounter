@@ -56,4 +56,12 @@ async def t5_wraps_after_255(dut):
     tqv = await start(dut)
     await tqv.write_byte_reg(ADD, 250)
     await tqv.write_byte_reg(ADD, 10)
-    assert await tqv.read_byte_reg(COINS) == 4   # 260 - 256
+    assert await tqv.read_byte_reg(COINS) == 255   # 260 - 256
+
+
+@cocotb.test()
+async def t6_doesnt_wraps_after_255(dut):
+    tqv = await start(dut)
+    await tqv.write_byte_reg(ADD, 250)
+    await tqv.write_byte_reg(ADD, 5)
+    assert await tqv.read_byte_reg(COINS) == 255   # 260 - 256

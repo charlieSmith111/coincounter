@@ -50,12 +50,19 @@ module tqvp_example (
 
 
 reg[7:0] coins;
+reg[7:0] temp;
 
 always @(posedge clk) begin
     if ( !rst_n) begin
-        coins <= 8'd0;
+        temp <= 8'd0;
+        coins<=8'd0;
     end else if (writing && address ==6'h4)begin
-        coins <= coins+data_in[7:0];
+        if(data_in<=255-coins)begin
+            coins <=coins+data_in[7:0];
+        end
+        else begin
+            coins<=8'd255;
+        end
     end else if (writing && address == 6'h8) begin
         coins<=8'b0;
     end
