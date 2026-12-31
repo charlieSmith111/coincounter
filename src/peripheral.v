@@ -57,7 +57,7 @@ always @(posedge clk) begin
         temp <= 8'd0;
         coins<=8'd0;
     end else if (writing && address ==6'h4)begin
-        if(data_in<=255-coins)begin
+        if(data_in[7:0]<=255-coins)begin
             coins <=coins+data_in[7:0];
         end
         else begin
