@@ -46,7 +46,29 @@ module tqvp_example (
 // TODO step D: an always block that resets coins to 0           -> 2 tests pass
 // TODO step E: ...and adds data_in when the CPU writes to 0x04  -> 4 tests pass
 // TODO step F: ...and clears coins when the CPU writes to 0x08  -> all 5 pass
-// ---------------------------------------------------------------------------
+// 
+
+
+reg[7:0] coins;
+
+always @(posedge clk) begin
+    if ( !rst_n) begin
+        coins <= 8'd0;
+    end else if (writing && address ==6'h4)begin
+        coins <= coins+data_in[7:0];
+    end else if (writing && address == 6'h8) begin
+        coins<=8'b0;
+    end
+end
+
+assign data_out=(address==6'h0)?{24'h0, coins}:32'h0;
+assign uo_out =coins;
+assign data_ready= 1'b1;
+assign user_interrupt=1'b0;
+
+wire _unused=&{ui_in, data_read_n, data_in[31:8], 1'b0};
+wire writing=(data_write_n != 2'b11);
+
 
 
 endmodule
